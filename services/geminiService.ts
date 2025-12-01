@@ -40,25 +40,26 @@ export const generateCaption = async (
     }
     
     const prompt = `
-      Aja como um especialista em Copywriting para Instagram Stories.
-      Crie UMA ÚNICA opção de legenda curta, emocionante e altamente persuasiva para vender este produto.
+      Atue como um Copywriter Expert em Vendas no Instagram.
+      Objetivo: Criar uma legenda persuasiva para Story, integrando TODOS os dados abaixo de forma fluida e natural.
 
-      📦 Dados da Oferta:
-      - Loja: ${storeName}
-      - Produto: ${brand} ${model}
-      - Especificação/Memória: ${memory}
-      - Valor: R$ ${price}
-      - Condição de Pagamento: ${condition}
-      - Tema da Campanha/Data Comemorativa: ${themeText}
+      📋 DADOS OBRIGATÓRIOS A INCLUIR E INTERCALAR:
+      1. Produto/Modelo: ${brand} ${model}
+      2. Especificação (Gigas/Memória): ${memory}
+      3. Preço: R$ ${price}
+      4. Condição de Pagamento/Negociação: ${condition} (Destaque a facilidade de negociação)
+      5. Nome da Loja: ${storeName}
+      6. Tema da Campanha: ${themeText}
 
-      Requisitos Obrigatórios:
-      1. O TEXTO DEVE SER FOCADO NO TEMA: "${themeText}". Use vocabulário e contexto desta data/tema.
-      2. Intercale as informações do produto de forma natural.
-      3. Use emojis chamativos relacionados EXCLUSIVAMENTE ao tema "${themeText}" (ex: 🎄 para Natal, 💘 para Namorados, 🔥 para Queima, etc).
-      4. Crie senso de urgência.
-      5. Máximo de 3 a 4 linhas curtas.
+      DIRETRIZES:
+      - TONE OF VOICE: Urgente, Animado, Exclusivo.
+      - NÃO faça lista de tópicos. Escreva um parágrafo fluido intercalando as informações. 
+        Exemplo: "O ${model} de ${memory} chegou na ${storeName} com uma condição incrível! Leve hoje por apenas R$${price} no ${condition}. Aproveite o ${themeText}!"
+      - Use emojis chamativos que combinem EXCLUSIVAMENTE com o tema "${themeText}" (Ex: 🎅 se Natal, 🔥 se Queima, etc).
+      - Foco total na conversão (chamar para o Direct/Link).
+      - Texto curto e direto (3 a 4 linhas no máximo).
       
-      Gere apenas o texto da legenda, sem aspas e sem introduções.
+      Gere APENAS o texto da legenda final.
     `;
 
     const response = await ai.models.generateContent({
